@@ -7,16 +7,20 @@
     return x.toISOString().slice(0, 10);
   };
   const todayText = localDate(today);
-  ["mala-date","katha-date","learn-date","diary-date","activity-date"].forEach(id => { if ($(id)) $(id).value = todayText; });
+  ["mala-date","katha-date","learn-date","diary-date","activity-date","realization-date"].forEach(id => { if ($(id)) $(id).value = todayText; });
   if ($("report-month")) $("report-month").value = todayText.slice(0,7);
 
   // This preview keeps entries in memory only. It intentionally does not use
   // localStorage or pretend to provide secure multi-user account storage.
-  const state = { mala: [], katha: [], learning: [], diary: [], activities: [], weekly: "", monthly: "" };
+  const ARCHIVE_KEY = "ramanParikarSadhanaArchives";
+  let savedArchives = [];
+  try { savedArchives = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "[]"); if (!Array.isArray(savedArchives)) savedArchives = []; } catch (_) { savedArchives = []; }
+  const state = { mala: [], katha: [], learning: [], diary: [], activities: [], realizations: [], archives: savedArchives };
   let preview = false;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
   const sum = list => list.reduce((n, item) => n + Number(item.count || 0), 0);
   const currentMonth = () => $("report-month").value || todayText.slice(0,7);
+  const monthLabel = month => { const [y,m]=month.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"}); };
   const monthItems = list => list.filter(x => (x.date || "").slice(0,7) === currentMonth());
   const feedback = (id, text) => { if ($(id)) $(id).textContent = text; };
   const addCard = (id, title, date, body, extra = "") => {
@@ -76,7 +80,7 @@
     window.print();
   });
   $("mala-goal").addEventListener("input", drawPie);
-  $("report-month").addEventListener("change", renderStats);
+  $("report-month").addEventListener("change", () => { renderStats(); $("archive-realization").value=""; feedback("archive-feedback","Selected "+monthLabel(currentMonth())+". Add the monthly realization, then archive this month."); });
   document.querySelectorAll("[data-step]").forEach(btn => btn.addEventListener("click", () => {
     $("mala-count").value = Math.max(0, Number($("mala-count").value || 0) + Number(btn.dataset.step));
   }));
@@ -107,8 +111,33 @@
     const x={date:$("activity-date").value,title:$("activity-name").value,notes:$("activity-note").value};
     state.activities.push(x); addCard("activity-list",x.title,x.date,x.notes); event.target.reset(); $("activity-date").value=todayText;
   });
-  $("save-weekly").addEventListener("click", () => { state.weekly=$("weekly-realization").value; feedback("weekly-feedback","Saved in this preview session only."); });
-  $("save-monthly").addEventListener("click", () => { state.monthly=$("monthly-realization").value; feedback("monthly-feedback","Saved in this preview session only."); });
+  $("realization-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const x={date:$("realization-date").value,notes:$("daily-realization").value};
+    state.realizations.push(x); addCard("realization-list","Realization of the Day",x.date,x.notes);
+    event.target.reset(); $("realization-date").value=todayText;
+    feedback("realization-feedback","Daily realization saved in this browser preview.");
+  });
+  const renderArchives = () => {
+    const root=$("archive-folders"); if(!root) return;
+    if(!state.archives.length){root.innerHTML='<p class="empty-list">Completed months will be saved here as month-wise Sadhana folders.</p>';return;}
+    root.innerHTML=state.archives.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(a=>{
+      const totals=sum(a.data.mala||[]), name=monthLabel(a.month)+" Sadhana";
+      return '<details class="archive-folder"><summary><span>📁 '+esc(name)+'</span><small>'+totals+' mala · '+(a.data.realizations||[]).length+' daily realizations</small></summary><div class="archive-folder-body"><p><strong>Realization of the Month</strong></p><p>'+esc(a.monthlyRealization||"No monthly realization added.")+'</p><div class="archive-meta">Archived on '+esc(a.archivedAt||"")+'</div><button type="button" class="s-btn s-btn-outline archive-print">Print this Sadhana folder</button></div></details>';
+    }).join("");
+    root.querySelectorAll(".archive-print").forEach(btn=>btn.addEventListener("click",()=>window.print()));
+  };
+  $("archive-month").addEventListener("click",()=>{
+    const month=currentMonth(), exists=state.archives.some(a=>a.month===month);
+    if(exists && !window.confirm(monthLabel(month)+" Sadhana is already archived. Replace that folder with the current entries?")) return;
+    const snapshot={mala:monthItems(state.mala),katha:monthItems(state.katha),learning:monthItems(state.learning),diary:monthItems(state.diary),activities:monthItems(state.activities),realizations:monthItems(state.realizations)};
+    const folder={month,monthlyRealization:$("archive-realization").value.trim(),archivedAt:todayText,data:snapshot};
+    state.archives=state.archives.filter(a=>a.month!==month); state.archives.push(folder);
+    try { localStorage.setItem(ARCHIVE_KEY,JSON.stringify(state.archives)); feedback("archive-feedback",monthLabel(month)+" Sadhana folder archived on this device."); }
+    catch(_) { feedback("archive-feedback","Could not save archive in this browser. Check browser storage settings."); }
+    renderArchives();
+  });
+  renderArchives();
   $("month-summary").addEventListener("click", () => {
     const total=sum(monthItems(state.mala)), days=new Set(monthItems(state.mala).filter(x=>x.count>0).map(x=>x.date)).size;
     alert("Monthly Sadhana Preview\n\nMala: "+total+"\nSadhana days: "+days+"\nKatha topics: "+monthItems(state.katha).length+"\nShlokas / Stutis: "+monthItems(state.learning).length+"\n\nHare Krishna! Keep growing in Bhakti.\nThis is a preview summary, not a saved account report.");
