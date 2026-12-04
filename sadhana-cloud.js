@@ -114,9 +114,30 @@ const setPayload=(type,p)=>{
   const cloudFolders=(archiveRows||[]).map(x=>x.payload).filter(x=>x&&x.month);
   let existing=[];try{existing=JSON.parse(localStorage.getItem("ramanParikarSadhanaArchives")||"[]");}catch(_){}
   const sorted=x=>x.slice().sort((a,b)=>a.month.localeCompare(b.month));
-  if(JSON.stringify(sorted(cloudFolders))!==JSON.stringify(sorted(existing||[]))){
+  if(!cloudFolders.length&&(existing||[]).length){
+   for(const folder of existing){await db.from("sadhana_entries").insert({user_id:user.id,entry_type:"archive",entry_date:folder.month+"-01",payload:folder});}
+  }else if(JSON.stringify(sorted(cloudFolders))!==JSON.stringify(sorted(existing||[]))){
    localStorage.setItem("ramanParikarSadhanaArchives",JSON.stringify(cloudFolders));location.reload();
   }
+ }
+
+
+ // Keep the devotee's display name and profile photo with their account.
+ const PROFILE_KEY="ramanParikarSadhanaProfile";
+ const profileInput=$("profile-name"),photoInput=$("profile-photo-upload");
+ const saveProfile=async()=>{
+  let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
+  const {data:profiles}=await db.from("sadhana_entries").select("id").eq("user_id",user.id).eq("entry_type","profile").limit(1);
+  if(profiles&&profiles.length)await db.from("sadhana_entries").update({payload:profile,updated_at:new Date().toISOString()}).eq("id",profiles[0].id).eq("user_id",user.id);
+  else await db.from("sadhana_entries").insert({user_id:user.id,entry_type:"profile",payload:profile});
+ };
+ if(profileInput)profileInput.addEventListener("input",()=>setTimeout(saveProfile,120));
+ if(photoInput)photoInput.addEventListener("change",()=>setTimeout(saveProfile,700));
+ const {data:profileRows}=await db.from("sadhana_entries").select("payload").eq("user_id",user.id).eq("entry_type","profile").limit(1);
+ if(profileRows&&profileRows.length){
+  let localProfile={};try{localProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
+  const remoteProfile=profileRows[0].payload||{};
+  if(JSON.stringify(localProfile)!==JSON.stringify(remoteProfile)){localStorage.setItem(PROFILE_KEY,JSON.stringify(remoteProfile));location.reload();}
  }
 
 })();
