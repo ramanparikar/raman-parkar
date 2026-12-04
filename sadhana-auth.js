@@ -27,5 +27,5 @@ try{
  location.href="sadhana-chart.html";
 }catch(err){msg.textContent=err.message||"Unable to complete. Please try again.";}finally{btn.disabled=false;}});
 document.getElementById("forgot-password").addEventListener("click",async()=>{const email=document.getElementById("auth-email").value.trim();if(!email){msg.textContent="Enter your email first.";return;}msg.textContent="Sending password reset email…";const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:"https://ramanparikar.com/sadhana-login.html"});msg.textContent=error?error.message:"If an account exists for this email, a password reset link has been sent.";});
-supabase.auth.getSession().then(({data})=>{if(data.session&&!recovery)location.href="sadhana-chart.html";});
+// Keep login visible instead of auto-redirecting when an old session is present.
 })();
