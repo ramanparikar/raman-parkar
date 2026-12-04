@@ -133,6 +133,8 @@ const setPayload=(type,p)=>{
  const greeting=$("profile-greeting");
  let profile={};
  try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
+ // Migrate the older browser-only profile name into this signed-in account once.
+ if(!profile.name&&!displayName){try{const legacy=JSON.parse(localStorage.getItem("ramanParikarSadhanaProfile")||"{}");if(legacy.name)profile.name=legacy.name;}catch(_){}}
  const {data:profileRows}=await db.from("sadhana_entries").select("id,payload").eq("user_id",user.id).eq("entry_type","profile").limit(1);
  const profileRow=profileRows&&profileRows[0];
  if(profileRow&&profileRow.payload)profile=profileRow.payload;
@@ -161,6 +163,8 @@ const setPayload=(type,p)=>{
   if(profiles&&profiles.length)await db.from("sadhana_entries").update({payload:profile,updated_at:new Date().toISOString()}).eq("id",profiles[0].id).eq("user_id",user.id);
   else await db.from("sadhana_entries").insert({user_id:user.id,entry_type:"profile",payload:profile});
  };
+ // Ensure a name recovered from the old local profile becomes account-wide.
+ if(profile.name&&!displayName){const {error:metaError}=await db.auth.updateUser({data:{full_name:profile.name}});if(metaError)console.error("Profile name sync failed",metaError.message);await saveProfile();}
  if(photoInput)photoInput.addEventListener("change",()=>{
   const file=photoInput.files&&photoInput.files[0];if(!file)return;
   if(!file.type.startsWith("image/")||file.size>4*1024*1024){alert("Please choose an image under 4 MB.");return;}
