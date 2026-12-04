@@ -1,0 +1,18 @@
+(() => {
+"use strict";
+const SUPABASE_URL="https://luiirsbpmnmjfwgkomnx.supabase.co";
+const SUPABASE_KEY="sb_publishable_vpnAELmuVL_116b8A6gYHQ_7FPTy0dC";
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+window.ramanSupabase=supabase;
+const form=document.getElementById("auth-form");
+if(!form) return;
+let mode="login";
+const msg=document.getElementById("auth-message");
+const setMode=m=>{mode=m;document.getElementById("tab-login").classList.toggle("active",m==="login");document.getElementById("tab-signup").classList.toggle("active",m==="signup");document.getElementById("auth-submit").textContent=m==="login"?"Login":"Create Account";document.getElementById("forgot-password").hidden=m!=="login";document.getElementById("auth-password").autocomplete=m==="login"?"current-password":"new-password";msg.textContent="";};
+document.getElementById("tab-login").addEventListener("click",()=>setMode("login"));
+document.getElementById("tab-signup").addEventListener("click",()=>setMode("signup"));
+form.addEventListener("submit",async e=>{e.preventDefault();const email=document.getElementById("auth-email").value.trim();const password=document.getElementById("auth-password").value;const btn=document.getElementById("auth-submit");btn.disabled=true;msg.textContent=mode==="login"?"Signing in…":"Creating account…";
+try{if(mode==="signup"){const {data,error}=await supabase.auth.signUp({email,password,options:{emailRedirectTo:location.origin+"/sadhana-chart.html"}});if(error)throw error;if(data.session){location.href="sadhana-chart.html";return;}msg.textContent="Account created. Please check your email to confirm, then return here to log in.";}else{const {error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;location.href="sadhana-chart.html";}}catch(err){msg.textContent=err.message||"Unable to complete. Please try again.";}finally{btn.disabled=false;}});
+document.getElementById("forgot-password").addEventListener("click",async()=>{const email=document.getElementById("auth-email").value.trim();if(!email){msg.textContent="Enter your email first.";return;}msg.textContent="Sending password reset email…";const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:location.origin+"/sadhana-login.html"});msg.textContent=error?error.message:"If an account exists for this email, a password reset link has been sent.";});
+supabase.auth.getSession().then(({data})=>{if(data.session)location.href="sadhana-chart.html";});
+})();
