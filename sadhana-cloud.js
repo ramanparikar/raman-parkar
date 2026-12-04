@@ -125,7 +125,9 @@ const setPayload=(type,p)=>{
 
  // Keep the devotee's display name and profile photo with their account.
  const PROFILE_KEY="ramanParikarSadhanaProfile";
- const profileInput=$("profile-name"),photoInput=$("profile-photo-upload");\n if(profileInput&&displayName&&!profileInput.value){profileInput.value=displayName;}\n const greeting=$("profile-greeting");if(greeting&&displayName)greeting.textContent="Welcome, "+displayName+"! श्री राधारमण जी की जय 🙏";
+ const profileInput=$("profile-name"),photoInput=$("profile-photo-upload");
+ if(profileInput&&displayName&&!profileInput.value){profileInput.value=displayName;
+ const greeting=$("profile-greeting");if(greeting&&displayName)greeting.textContent="Welcome, "+displayName+"! श्री राधारमण जी की जय 🙏";
  const saveProfile=async()=>{
   let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
   const {data:profiles}=await db.from("sadhana_entries").select("id").eq("user_id",user.id).eq("entry_type","profile").limit(1);
