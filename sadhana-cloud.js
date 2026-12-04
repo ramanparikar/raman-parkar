@@ -30,9 +30,15 @@ const setPayload=(type,p)=>{
  if(type==="realization")put("daily-realization",p.notes);
 };
 (async()=>{
- const {data,error}=await db.auth.getSession();
- if(error||!data.session){location.replace("sadhana-login.html?v=7&next=sadhana-chart.html");return;}
- const user=data.session.user;
+ // Wait briefly for Supabase to restore the persisted session on page load.
+ let session=null;
+ const {data:authListener}=db.auth.onAuthStateChange((event,currentSession)=>{if(currentSession)session=currentSession;});
+ const sessionResult=await db.auth.getSession();
+ if(sessionResult.data?.session)session=sessionResult.data.session;
+ if(!session){await new Promise(resolve=>setTimeout(resolve,1800));const retry=await db.auth.getSession();if(retry.data?.session)session=retry.data.session;}
+ authListener?.subscription?.unsubscribe();
+ if(!session){const notice=document.querySelector(".setup-notice");if(notice)notice.querySelector("p").textContent="Login session was not restored in this browser. Please open Login / Sign up and sign in again; this page will stay open instead of redirecting repeatedly.";return;}
+ const user=session.user;
  const openSadhanaButton=$("preview-toggle");if(openSadhanaButton)openSadhanaButton.hidden=false;
  const displayName=(user.user_metadata?.full_name||user.user_metadata?.name||"").trim();
  const toolbar=document.querySelector(".toolbar-actions");
