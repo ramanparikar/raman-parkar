@@ -11,6 +11,9 @@ const recovery=location.hash.includes("type=recovery");
 const msg=document.getElementById("auth-message");
 const nameInput=document.getElementById("auth-name");
 const nameWrap=document.getElementById("auth-name-wrap");
+const passwordInput=document.getElementById("auth-password");
+const visibilityButton=document.getElementById("password-visibility");
+visibilityButton?.addEventListener("click",()=>{const show=passwordInput.type==="password";passwordInput.type=show?"text":"password";visibilityButton.textContent=show?"🙈":"👁️";visibilityButton.setAttribute("aria-label",show?"Hide password":"Show password");visibilityButton.title=show?"Hide password":"Show password";visibilityButton.setAttribute("aria-pressed",String(show));});
 const setMode=m=>{mode=m;document.getElementById("tab-login").classList.toggle("active",m==="login");document.getElementById("tab-signup").classList.toggle("active",m==="signup");document.getElementById("auth-submit").textContent=m==="login"?"Login":m==="signup"?"Create Account":"Set New Password";document.getElementById("forgot-password").hidden=m!=="login";document.getElementById("auth-password").autocomplete=m==="login"?"current-password":"new-password";document.getElementById("auth-email").required=m!=="reset";document.getElementById("auth-email").parentElement.hidden=m==="reset";if(nameWrap){nameWrap.hidden=m==="reset";nameInput.required=m==="signup";}msg.textContent="";};
 if(recovery){setMode("reset");msg.textContent="Choose a new password for your account.";document.getElementById("tab-login").hidden=true;document.getElementById("tab-signup").hidden=true;}
 document.getElementById("tab-login").addEventListener("click",()=>setMode("login"));
