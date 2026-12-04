@@ -47,15 +47,18 @@ const setPayload=(type,p)=>{
  // Persist new entries created through the existing journal forms.
  Object.entries(typeByForm).forEach(([formId,type])=>{
   const form=$(formId);if(!form)return;
+  let cloudStatus=form.querySelector("[data-cloud-status]");
+  if(!cloudStatus){cloudStatus=document.createElement("p");cloudStatus.className="form-feedback";cloudStatus.dataset.cloudStatus="true";cloudStatus.setAttribute("aria-live","polite");form.append(cloudStatus);}
   form.addEventListener("submit",async()=>{
    if(window.__sadhanaRestoring)return;
    const date=$(dateField[type])?.value||null;
    const payload=getPayload(formId);
+   cloudStatus.textContent="Saving to your account…";
    const {data:inserted,error:insertError}=await db.from("sadhana_entries").insert({user_id:user.id,entry_type:type,entry_date:date,payload}).select("id").single();
-   const feedbackId=type==="mala"?"mala-feedback":type==="realization"?"realization-feedback":null;
-   if(insertError){if(feedbackId&&$(feedbackId))$(feedbackId).textContent="Cloud save failed: "+insertError.message;return;}
+   if(insertError){cloudStatus.textContent="Cloud save failed: "+insertError.message;return;}
    const root=$(listByType[type]);const card=root?.querySelector(".saved-item");
    if(card){card.dataset.cloudId=inserted.id;card.dataset.cloudType=type;}
+   cloudStatus.textContent="Saved securely to your account ✓";
   },true);
  });
  // Delete cloud record when the user removes its entry card.
