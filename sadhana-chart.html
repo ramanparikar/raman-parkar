@@ -28,7 +28,7 @@
 </section>
 <section class="section sadhana-section">
 <div class="container">
-<div class="setup-notice"><span class="notice-icon">🔐</span><div><strong>Secure account setup is the next step</strong><p>This page is the visual and interaction preview. Personal accounts and cloud-saving will be enabled after the secure database is connected. Your private notes are not being uploaded or shared in this preview.</p></div></div>
+<div class="setup-notice"><span class="notice-icon">🔐</span><div><strong>Secure account setup is the next step</strong><p>This page is the visual and interaction preview. Personal accounts and cloud-saving will be enabled after the secure database is connected. Entries in this preview are saved only in this browser on this device. They are not uploaded to a private account or cloud database.</p></div></div>
 <div class="sadhana-toolbar">
 <div><div class="eyebrow">Your devotional space</div><h2>साधना लेखा <span class="soft-title">• Sadhana Journal</span></h2></div>
 <div class="toolbar-actions"><button class="s-btn s-btn-outline" id="print-report" type="button">⤓ Download / Save PDF</button><button class="s-btn s-btn-gold" id="preview-toggle" type="button">Explore Preview</button></div>
@@ -75,10 +75,21 @@
 <div class="s-card-heading"><div><span class="card-kicker">Your own quiet space</span><h3>📔 Personal Diary • मेरी डायरी</h3><p class="muted">Create separate notes, save thoughts point-wise, and revisit them anytime.</p></div><span class="decor-icon">🪷</span></div>
 <form id="diary-form" class="entry-form diary-form"><div class="form-two"><div><label for="diary-title">Note title</label><input id="diary-title" placeholder="A thought, visit, experience…" required></div><div><label for="diary-date">Date</label><input id="diary-date" type="date" required></div></div><label for="diary-points">Notes (one point per line)</label><textarea id="diary-points" rows="5" placeholder="• What did I observe?&#10;• What did I learn?&#10;• How will I apply it?"></textarea><button class="s-btn s-btn-primary" type="submit">Save Diary Note</button></form><div class="saved-list diary-list" id="diary-list"><p class="empty-list">Saved notes will appear here as separate note cards.</p></div>
 </section>
-<div class="sadhana-grid two-col">
-<section class="s-card reflection-card"><div class="s-card-heading"><div><span class="card-kicker">Weekly Reflection</span><h3>✨ Realization of the Week</h3></div></div><label for="weekly-realization">इस week की learning / realization</label><textarea id="weekly-realization" rows="5" placeholder="What did I learn about Bhakti, myself or my practice?"></textarea><button class="s-btn s-btn-outline" type="button" id="save-weekly">Save Weekly Realization</button><p class="form-feedback" id="weekly-feedback" aria-live="polite"></p></section>
-<section class="s-card reflection-card"><div class="s-card-heading"><div><span class="card-kicker">Monthly Reflection</span><h3>🌸 Realization of the Month</h3></div></div><label for="monthly-realization">इस month की मुख्य सीख</label><textarea id="monthly-realization" rows="5" placeholder="What changed in my sadhana this month?"></textarea><button class="s-btn s-btn-outline" type="button" id="save-monthly">Save Monthly Realization</button><p class="form-feedback" id="monthly-feedback" aria-live="polite"></p></section>
+<section class="s-card wide-card reflection-card daily-realization-card">
+<div class="s-card-heading"><div><span class="card-kicker">Daily Smaran & Reflection</span><h3>✨ Realization of the Day • आज की सीख</h3><p class="muted">Roz ki chhoti learning ko date ke saath note karo.</p></div><span class="decor-icon">🌸</span></div>
+<form id="realization-form" class="entry-form"><label for="realization-date">Date</label><input id="realization-date" type="date" required><label for="daily-realization">आज की realization / learning</label><textarea id="daily-realization" rows="4" placeholder="Aaj ki sadhana, katha ya din se kya seekha?" required></textarea><button class="s-btn s-btn-primary" type="submit">Save Daily Realization</button><p class="form-feedback" id="realization-feedback" aria-live="polite"></p></form>
+<div class="saved-list" id="realization-list"><p class="empty-list">Your daily realizations will appear here.</p></div>
+</section>
+<section class="s-card wide-card archive-card">
+<div class="s-card-heading"><div><span class="card-kicker">Monthly Sadhana Folders</span><h3>🗂️ Sadhana Archives • साधना संग्रह</h3><p class="muted">Month complete hone par us month ki entries aur monthly realization ek folder mein archive karo.</p></div><span class="decor-icon">📁</span></div>
+<div class="archive-create">
+<label for="archive-realization">Realization of the Month • इस महीने की मुख्य सीख</label>
+<textarea id="archive-realization" rows="4" placeholder="Is month ki overall learning, progress aur gratitude..."></textarea>
+<button class="s-btn s-btn-gold" type="button" id="archive-month">📂 Archive Selected Month Sadhana</button>
+<p class="form-feedback" id="archive-feedback" aria-live="polite"></p>
 </div>
+<div class="archive-folders" id="archive-folders"><p class="empty-list">Completed months will be saved here as month-wise Sadhana folders.</p></div>
+</section>
 <section class="s-card wide-card activities-card">
 <div class="s-card-heading"><div><span class="card-kicker">Beyond Daily Japa</span><h3>🌿 Other Spiritual Activities</h3><p class="muted">Seva, satsanga, temple visit, reading, kirtan and other devotional activities.</p></div></div>
 <form id="activity-form" class="entry-form activity-form"><div><label for="activity-name">Activity</label><input id="activity-name" placeholder="e.g. Joined Satsanga / Temple Seva" required></div><div><label for="activity-date">Date</label><input id="activity-date" type="date" required></div><div><label for="activity-note">Short note</label><input id="activity-note" placeholder="Optional reflection"></div><button class="s-btn s-btn-primary" type="submit">Add Activity</button></form><div class="saved-list" id="activity-list"><p class="empty-list">Your spiritual activities will appear here.</p></div>
