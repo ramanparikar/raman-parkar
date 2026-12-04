@@ -31,7 +31,7 @@ const setPayload=(type,p)=>{
 };
 (async()=>{
  const {data,error}=await db.auth.getSession();
- if(error||!data.session){location.replace("sadhana-login.html?next=sadhana-chart.html");return;}
+ if(error||!data.session){location.replace("sadhana-login.html?v=7&next=sadhana-chart.html");return;}
  const user=data.session.user;
  const openSadhanaButton=$("preview-toggle");if(openSadhanaButton)openSadhanaButton.hidden=false;
  const displayName=(user.user_metadata?.full_name||user.user_metadata?.name||"").trim();
@@ -39,7 +39,7 @@ const setPayload=(type,p)=>{
  if(toolbar){
   const account=document.createElement("span");account.className="sadhana-account-pill";account.textContent=displayName||user.email||"My account";toolbar.prepend(account);
   const logout=document.createElement("button");logout.className="s-btn s-btn-outline";logout.type="button";logout.textContent="Logout";toolbar.append(logout);
-  logout.addEventListener("click",async()=>{await db.auth.signOut();location.replace("sadhana-login.html");});
+  logout.addEventListener("click",async()=>{await db.auth.signOut();location.replace("sadhana-login.html?v=7");});
  }
  const notice=document.querySelector(".setup-notice");
  if(notice){notice.querySelector("strong").textContent="Welcome to your private Sadhana account";notice.querySelector("p").textContent="Your Sadhana entries are saved to your account in the cloud. Log in with this email on another device to continue your journal.";}
