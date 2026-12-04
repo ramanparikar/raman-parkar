@@ -12,6 +12,13 @@
   const nav = document.querySelector("#site-navigation");
   if (!toggle || !nav) return;
 
+  const sadhanaLink = document.createElement("a");
+  sadhanaLink.href = "sadhana-chart.html";
+  sadhanaLink.textContent = "Sadhana Chart";
+  if (window.location.pathname.endsWith("/sadhana-chart.html")) sadhanaLink.setAttribute("aria-current", "page");
+  const galleryLink = nav.querySelector('a[href="gallery.html"]');
+  if (!nav.querySelector('a[href="sadhana-chart.html"]')) nav.insertBefore(sadhanaLink, galleryLink || nav.querySelector(".community-link"));
+
   document.documentElement.classList.add("has-site-menu");
   toggle.hidden = false;
 
