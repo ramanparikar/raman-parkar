@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sadhana Chart | Raman Parikar</title>
+<meta name="description" content="A personal Sadhana Journal for mala, katha shravan, shlokas, stutis, study and spiritual realizations.">
+<link rel="stylesheet" href="style.css?v=beautify-1">
+<link rel="stylesheet" href="sadhana-chart.css?v=1">
+</head>
+<body class="sadhana-page">
+<div class="topbar">Śāstra • Bhakti • Seva • Saṅga</div>
+<header class="site-header"><div class="container nav">
+<a class="brand" href="/" aria-label="Raman Parikar home"><img src="raman-parikar-logo.png" alt="" width="58" height="58"><span>RAMAN PARIKAR</span></a>
+<button class="nav-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="Open navigation" hidden><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span><span class="menu-label">Menu</span></button>
+<nav class="site-nav" id="site-navigation" aria-label="Main navigation"><a href="/">Home</a><a href="about.html">About</a><a href="shastra.html">Shastra</a><a href="kirtan-seva.html">Kirtan Seva</a><a href="courses.html">Courses</a><a href="gallery.html">Gallery</a><a href="vaishnava-calendar.html">Vaishnava Calendar</a><a href="community.html" class="community-link">Community</a></nav>
+</div></header>
+<main>
+<section class="sadhana-hero">
+<div class="sadhana-hero-shade"></div>
+<div class="container sadhana-hero-inner">
+<div class="sadhana-badge">A personal journey of Bhakti</div>
+<p class="sadhana-overline">श्री राधारमण जी की कृपा से</p>
+<h1>My Sadhana <em>Chart</em></h1>
+<p class="sadhana-hero-lead">साधना, श्रवण, अध्ययन और स्मरण — your spiritual journey, beautifully recorded.</p>
+<div class="hero-chips"><span>📿 Daily Mala</span><span>🎧 Katha Shravan</span><span>📔 Personal Diary</span><span>✨ Realizations</span></div>
+</div>
+</section>
+<section class="section sadhana-section">
+<div class="container">
+<div class="setup-notice"><span class="notice-icon">🔐</span><div><strong>Secure account setup is the next step</strong><p>This page is the visual and interaction preview. Personal accounts and cloud-saving will be enabled after the secure database is connected. Your private notes are not being uploaded or shared in this preview.</p></div></div>
+<div class="sadhana-toolbar">
+<div><div class="eyebrow">Your devotional space</div><h2>साधना लेखा <span class="soft-title">• Sadhana Journal</span></h2></div>
+<div class="toolbar-actions"><button class="s-btn s-btn-outline" id="print-report" type="button">⤓ Download / Save PDF</button><button class="s-btn s-btn-gold" id="preview-toggle" type="button">Explore Preview</button></div>
+</div>
+<div class="preview-label" id="preview-label">Preview mode · Sample visuals only · Not a real devotee account</div>
+<div class="sadhana-dashboard" id="sadhana-dashboard">
+<div class="welcome-card">
+<div class="welcome-copy"><p class="eyebrow light-eyebrow">Hare Krishna 🙏</p><h2>Your Bhakti Journey</h2><p>हर दिन का छोटा प्रयास, जीवन में बड़ा परिवर्तन। Keep showing up with sincerity.</p><div class="month-select-wrap"><label for="report-month">Monthly Sadhana Report</label><input id="report-month" type="month" value="2026-12"></div></div>
+<div class="welcome-art"><div class="lotus-orbit"><span>🪷</span><i>✦</i><b>ॐ</b></div></div>
+</div>
+<div class="stat-grid">
+<article class="stat-card"><span class="stat-icon">📿</span><span class="stat-label">Total Mala</span><strong id="stat-mala">0</strong><small>माला this month</small></article>
+<article class="stat-card"><span class="stat-icon">🌅</span><span class="stat-label">Sadhana Days</span><strong id="stat-days">0</strong><small>days with practice</small></article>
+<article class="stat-card"><span class="stat-icon">📖</span><span class="stat-label">Learned</span><strong id="stat-learned">0</strong><small>Shlokas & Stutis</small></article>
+<article class="stat-card"><span class="stat-icon">🎧</span><span class="stat-label">Katha Shravan</span><strong id="stat-katha">0</strong><small>topics recorded</small></article>
+</div>
+<div class="sadhana-grid two-col">
+<section class="s-card mala-card">
+<div class="s-card-heading"><div><span class="card-kicker">Daily Practice</span><h3>आज की माला <small>• Today’s Mala</small></h3></div><span class="decor-icon">📿</span></div>
+<form id="mala-form" class="entry-form"><label for="mala-date">Date</label><input id="mala-date" type="date" required><label for="mala-count">कितनी माला की?</label><div class="mala-input-row"><button type="button" class="count-step" data-step="-1" aria-label="Decrease mala">−</button><input id="mala-count" type="number" min="0" max="500" value="1" required><button type="button" class="count-step" data-step="1" aria-label="Increase mala">+</button></div><div class="quick-counts"><button type="button" data-count="1">1 Mala</button><button type="button" data-count="4">4 Mala</button><button type="button" data-count="8">8 Mala</button><button type="button" data-count="16">16 Mala</button></div><button class="s-btn s-btn-primary" type="submit">Add to Daily Sadhana</button><p class="form-feedback" id="mala-feedback" aria-live="polite"></p></form>
+</section>
+<section class="s-card chart-card">
+<div class="s-card-heading"><div><span class="card-kicker">Monthly Overview</span><h3>My Sadhana Progress</h3></div><span class="decor-icon">✨</span></div>
+<div class="chart-wrap"><canvas id="mala-pie" width="300" height="220" aria-label="Mala progress pie chart"></canvas><div class="chart-center"><strong id="chart-mala">0</strong><span>माला</span></div></div>
+<div class="chart-legend"><span><i class="legend-dot gold-dot"></i> Mala completed</span><span><i class="legend-dot pale-dot"></i> Monthly goal</span></div>
+<div class="goal-row"><label for="mala-goal">Monthly Mala Goal</label><input id="mala-goal" type="number" min="1" max="10000" value="300"><span id="goal-percent">0%</span></div>
+</section>
+</div>
+<section class="s-card wide-card">
+<div class="s-card-heading"><div><span class="card-kicker">Consistency & Reflection</span><h3>Daily Mala Journey</h3><p class="muted">Your daily practice at a glance</p></div><span class="decor-icon">🌙</span></div>
+<div class="bar-chart" id="mala-bars" aria-label="Daily mala bar chart"><div class="empty-chart">Add your daily mala to see your progress here.</div></div>
+</section>
+<div class="sadhana-grid two-col">
+<section class="s-card">
+<div class="s-card-heading"><div><span class="card-kicker">Listen & Reflect</span><h3>🎧 Katha Shravan</h3></div></div>
+<form id="katha-form" class="entry-form compact-form"><label for="katha-topic">Katha Topic / कथा का विषय</label><input id="katha-topic" placeholder="e.g. Dhruva Maharaj's story" required><div class="form-two"><div><label for="katha-speaker">Speaker</label><input id="katha-speaker" placeholder="Katha-vachak"></div><div><label for="katha-date">Date</label><input id="katha-date" type="date" required></div></div><label for="katha-notes">Key learning / मुख्य सीख</label><textarea id="katha-notes" rows="3" placeholder="What touched your heart?"></textarea><button class="s-btn s-btn-primary" type="submit">Add Katha Entry</button></form><div class="saved-list" id="katha-list"><p class="empty-list">Your Katha Shravan entries will appear here.</p></div>
+</section>
+<section class="s-card">
+<div class="s-card-heading"><div><span class="card-kicker">Learning & Revision</span><h3>📖 Shlokas & Stutis</h3></div></div>
+<form id="learning-form" class="entry-form compact-form"><label for="learn-title">What did you learn?</label><input id="learn-title" placeholder="Shloka, Stuti or prayer name" required><div class="form-two"><div><label for="learn-type">Type</label><select id="learn-type"><option>Shloka</option><option>Stuti</option><option>Prayer</option><option>Other</option></select></div><div><label for="learn-status">Status</label><select id="learn-status"><option>Learning</option><option>Learned</option><option>Revision</option></select></div></div><label for="learn-date">Date</label><input id="learn-date" type="date" required><button class="s-btn s-btn-primary" type="submit">Add to Learning List</button></form><div class="saved-list" id="learning-list"><p class="empty-list">Your Shloka & Stuti list will appear here.</p></div>
+</section>
+</div>
+<section class="s-card wide-card">
+<div class="s-card-heading"><div><span class="card-kicker">Your own quiet space</span><h3>📔 Personal Diary • मेरी डायरी</h3><p class="muted">Create separate notes, save thoughts point-wise, and revisit them anytime.</p></div><span class="decor-icon">🪷</span></div>
+<form id="diary-form" class="entry-form diary-form"><div class="form-two"><div><label for="diary-title">Note title</label><input id="diary-title" placeholder="A thought, visit, experience…" required></div><div><label for="diary-date">Date</label><input id="diary-date" type="date" required></div></div><label for="diary-points">Notes (one point per line)</label><textarea id="diary-points" rows="5" placeholder="• What did I observe?&#10;• What did I learn?&#10;• How will I apply it?"></textarea><button class="s-btn s-btn-primary" type="submit">Save Diary Note</button></form><div class="saved-list diary-list" id="diary-list"><p class="empty-list">Saved notes will appear here as separate note cards.</p></div>
+</section>
+<div class="sadhana-grid two-col">
+<section class="s-card reflection-card"><div class="s-card-heading"><div><span class="card-kicker">Weekly Reflection</span><h3>✨ Realization of the Week</h3></div></div><label for="weekly-realization">इस week की learning / realization</label><textarea id="weekly-realization" rows="5" placeholder="What did I learn about Bhakti, myself or my practice?"></textarea><button class="s-btn s-btn-outline" type="button" id="save-weekly">Save Weekly Realization</button><p class="form-feedback" id="weekly-feedback" aria-live="polite"></p></section>
+<section class="s-card reflection-card"><div class="s-card-heading"><div><span class="card-kicker">Monthly Reflection</span><h3>🌸 Realization of the Month</h3></div></div><label for="monthly-realization">इस month की मुख्य सीख</label><textarea id="monthly-realization" rows="5" placeholder="What changed in my sadhana this month?"></textarea><button class="s-btn s-btn-outline" type="button" id="save-monthly">Save Monthly Realization</button><p class="form-feedback" id="monthly-feedback" aria-live="polite"></p></section>
+</div>
+<section class="s-card wide-card activities-card">
+<div class="s-card-heading"><div><span class="card-kicker">Beyond Daily Japa</span><h3>🌿 Other Spiritual Activities</h3><p class="muted">Seva, satsanga, temple visit, reading, kirtan and other devotional activities.</p></div></div>
+<form id="activity-form" class="entry-form activity-form"><div><label for="activity-name">Activity</label><input id="activity-name" placeholder="e.g. Joined Satsanga / Temple Seva" required></div><div><label for="activity-date">Date</label><input id="activity-date" type="date" required></div><div><label for="activity-note">Short note</label><input id="activity-note" placeholder="Optional reflection"></div><button class="s-btn s-btn-primary" type="submit">Add Activity</button></form><div class="saved-list" id="activity-list"><p class="empty-list">Your spiritual activities will appear here.</p></div>
+</section>
+<section class="month-end-card">
+<div class="month-end-flower">✿</div><p class="eyebrow light-eyebrow">Your monthly journey</p><h2>Hare Krishna! <em>Congratulations</em></h2><p>You made a sincere effort this month. Every mala, every shloka, every act of seva is a step in your Bhakti journey.</p><div class="congrats-script">श्री राधारमण जी की कृपा सदैव बनी रहे।</div><button class="s-btn s-btn-light" id="month-summary" type="button">View Monthly Summary</button>
+</section>
+</div>
+</div>
+</section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid"><div class="footer-about"><a class="footer-brand" href="/"><img src="raman-parikar-logo.png" alt="" width="48" height="48"><span>Raman Parikar</span></a><p>A spiritual community rooted in the Radharaman Gaudiya Vaishnava tradition, dedicated to learning, practicing and sharing the path of bhakti.</p></div><div><h3>Explore</h3><ul class="footer-links"><li><a href="/">Home</a></li><li><a href="shastra.html">Shastra</a></li><li><a href="courses.html">Courses</a></li><li><a href="community.html">Community</a></li><li><a href="sadhana-chart.html">Sadhana Chart</a></li></ul></div><div><h3>Connect</h3><ul class="footer-links"><li>Nangloi–Kirari, Delhi</li><li><a href="https://youtube.com/@ramanparikar" target="_blank" rel="noopener">YouTube: Raman Parikar</a></li><li><a href="https://www.instagram.com/raman_parikar/" target="_blank" rel="noopener">Instagram: @raman_parikar</a></li></ul></div></div><div class="footer-bottom"><span>© 2026 Raman Parikar. All rights reserved.</span><span>Śāstra • Bhakti • Seva • Saṅga</span></div></div></footer>
+<script src="site.js?v=sadhana-nav-1" defer></script><script src="sadhana-chart.js?v=1" defer></script>
+</body></html>
