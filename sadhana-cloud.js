@@ -33,6 +33,7 @@ const setPayload=(type,p)=>{
  const {data,error}=await db.auth.getSession();
  if(error||!data.session){location.replace("sadhana-login.html?next=sadhana-chart.html");return;}
  const user=data.session.user;
+ const openSadhanaButton=$("preview-toggle");if(openSadhanaButton)openSadhanaButton.hidden=false;
  const displayName=(user.user_metadata?.full_name||user.user_metadata?.name||"").trim();
  const toolbar=document.querySelector(".toolbar-actions");
  if(toolbar){
