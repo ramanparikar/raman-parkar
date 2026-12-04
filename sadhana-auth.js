@@ -2,7 +2,7 @@
 "use strict";
 const SUPABASE_URL="https://luiirsbpmnmjfwgkomnx.supabase.co";
 const SUPABASE_KEY="sb_publishable_vpnAELmuVL_116b8A6gYHQ_7FPTy0dC";
-const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,storageKey:"raman-parikar-sadhana-auth"}});
 window.ramanSupabase=supabase;
 const form=document.getElementById("auth-form");
 if(!form)return;
