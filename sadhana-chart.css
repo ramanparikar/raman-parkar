@@ -94,3 +94,15 @@
 @media(prefers-reduced-motion:reduce){
   .sadhana-page *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
 }
+
+/* Devotee profile and personalized greeting */
+.welcome-profile{display:flex;align-items:center;gap:17px;padding:18px 22px;background:rgba(255,250,241,.95);border:1px solid rgba(219,188,137,.7);border-radius:18px;margin-bottom:18px;box-shadow:0 12px 35px rgba(24,12,16,.16)}
+.profile-photo-wrap{width:88px;height:88px;flex:0 0 88px;position:relative}
+.profile-photo-wrap img{width:100%;height:100%;object-fit:cover;border-radius:50%;border:3px solid #d6b16b;box-shadow:0 4px 14px rgba(69,39,35,.18)}
+.profile-photo-edit{position:absolute;right:-2px;bottom:0;width:29px;height:29px;display:grid;place-items:center;border-radius:50%;background:#8b5b35;color:#fff;font-size:1.35rem;line-height:1;cursor:pointer;border:2px solid #fff8eb}
+.profile-fields{min-width:0;flex:1;display:grid;gap:6px}
+.profile-fields label{font-size:.84rem;font-weight:700;color:#806047}
+.profile-fields input{width:100%;max-width:420px;padding:10px 12px;border:1px solid #e4d4bd;border-radius:10px;background:#fffdf9;color:#49352c;font:inherit}
+.profile-greeting{margin:3px 0 0;color:#78423b;font-weight:700;font-size:1.05rem}
+.profile-fields small{color:#9b8876;font-size:.75rem}
+@media(max-width:560px){.welcome-profile{align-items:flex-start;padding:14px;gap:13px}.profile-photo-wrap{width:70px;height:70px;flex-basis:70px}.profile-greeting{font-size:.94rem}}
