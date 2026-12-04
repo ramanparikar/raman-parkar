@@ -12,6 +12,18 @@
   const nav = document.querySelector("#site-navigation");
   if (!toggle || !nav) return;
 
+  const isSadhanaPage = window.location.pathname.endsWith("/sadhana-chart.html");
+  // Keep account access exclusive to the Sadhana page.
+  document.querySelectorAll('a[href*="sadhana-login.html"]').forEach(link => {
+    if (!isSadhanaPage) link.remove();
+  });
+  if (isSadhanaPage && !nav.querySelector('a[href*="sadhana-login.html"]')) {
+    const loginLink = document.createElement("a");
+    loginLink.href = "sadhana-login.html?v=9";
+    loginLink.textContent = "Login / Sign up";
+    nav.appendChild(loginLink);
+  }
+
   const sadhanaLink = document.createElement("a");
   sadhanaLink.href = "sadhana-chart.html";
   sadhanaLink.textContent = "Sadhana Chart";
