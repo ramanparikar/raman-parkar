@@ -106,3 +106,54 @@
 .profile-greeting{margin:3px 0 0;color:#78423b;font-weight:700;font-size:1.05rem}
 .profile-fields small{color:#9b8876;font-size:.75rem}
 @media(max-width:560px){.welcome-profile{align-items:flex-start;padding:14px;gap:13px}.profile-photo-wrap{width:70px;height:70px;flex-basis:70px}.profile-greeting{font-size:.94rem}}
+
+/* Background fit correction: keep the full portrait shrine visible */
+html{min-height:100%;background:#211719}
+body.sadhana-page{
+  position:relative;
+  isolation:isolate;
+  background:transparent!important;
+}
+body.sadhana-page::before,
+body.sadhana-page::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+}
+body.sadhana-page::before{
+  z-index:-2;
+  background:
+    linear-gradient(180deg,rgba(28,17,20,.40),rgba(35,19,23,.60)),
+    url('sadhana-background-uhd.webp') center center/cover no-repeat;
+  filter:blur(12px);
+  transform:scale(1.04);
+}
+body.sadhana-page::after{
+  z-index:-1;
+  background:url('sadhana-background-uhd.webp') center top/auto 100vh no-repeat;
+  opacity:.96;
+}
+body.sadhana-page .sadhana-hero{
+  background:linear-gradient(180deg,rgba(28,17,20,.30),rgba(35,19,23,.40))!important;
+  background-image:none!important;
+}
+body.sadhana-page .sadhana-hero-shade{
+  background:linear-gradient(180deg,rgba(25,15,18,.18),rgba(25,15,18,.30))!important;
+}
+body.sadhana-page .sadhana-section{
+  background:linear-gradient(180deg,rgba(34,20,23,.30),rgba(34,20,23,.38))!important;
+}
+body.sadhana-page .sadhana-dashboard{background:transparent}
+body.sadhana-page .setup-notice{background:rgba(255,248,232,.96)}
+@media(max-width:700px){
+  body.sadhana-page::after{background-size:auto 100svh}
+  body.sadhana-page::before{background-position:center center}
+}
+@media(min-width:701px){
+  body.sadhana-page::after{background-size:auto 100vh}
+}
+@media print{
+  body.sadhana-page::before,body.sadhana-page::after{display:none!important}
+  body.sadhana-page{background:#fff!important}
+}
