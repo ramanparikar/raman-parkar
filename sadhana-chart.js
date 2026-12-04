@@ -53,13 +53,17 @@
   const monthLabel = month => { const [y,m]=month.split("-").map(Number); return new Date(y,m-1,1).toLocaleDateString("en-US",{month:"long",year:"numeric"}); };
   const monthItems = list => list.filter(x => (x.date || "").slice(0,7) === currentMonth());
   const feedback = (id, text) => { if ($(id)) $(id).textContent = text; };
-  const addCard = (id, title, date, body, extra = "") => {
+  const addCard = (id, title, date, body, extra = "", onRemove = () => {}) => {
     const root = $(id);
     if (!root) return;
     const item = document.createElement("article");
     item.className = "saved-item";
     item.innerHTML = `<button type="button" class="item-remove" aria-label="Remove entry">×</button><strong>${esc(title)}</strong><small>${esc(date)} ${extra ? " · " + esc(extra) : ""}</small>${body ? `<p>${esc(body)}</p>` : ""}`;
-    item.querySelector(".item-remove").addEventListener("click", () => { item.remove(); });
+    item.querySelector(".item-remove").addEventListener("click", () => {
+      onRemove();
+      item.remove();
+      if (!root.querySelector(".saved-item")) root.innerHTML = '<p class="empty-list">No entries recorded yet.</p>';
+    });
     const empty = root.querySelector(".empty-list");
     if (empty) empty.remove();
     root.prepend(item);
@@ -118,7 +122,14 @@
   $("mala-form").addEventListener("submit", event => {
     event.preventDefault();
     const entry = { date:$("mala-date").value, count:Math.max(0,Number($("mala-count").value||0)) };
-    state.mala.push(entry); feedback("mala-feedback", "Added " + entry.count + " mala to this preview session.");
+    state.mala.push(entry);
+    addCard("mala-list","Mala Entry",entry.date,entry.count+" mala","",()=>{
+      const index=state.mala.indexOf(entry);
+      if(index!==-1) state.mala.splice(index,1);
+      renderStats();
+      feedback("mala-feedback","Mala entry deleted and chart updated.");
+    });
+    feedback("mala-feedback", "Added " + entry.count + " mala to this preview session.");
     renderStats();
   });
   $("katha-form").addEventListener("submit", event => {
