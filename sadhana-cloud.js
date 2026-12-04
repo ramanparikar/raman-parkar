@@ -35,7 +35,7 @@ const setPayload=(type,p)=>{
  const user=data.session.user;
  const toolbar=document.querySelector(".toolbar-actions");
  if(toolbar){
-  const account=document.createElement("span");account.className="sadhana-account-pill";account.textContent=user.email||"My account";toolbar.prepend(account);
+  const account=document.createElement("span");account.className="sadhana-account-pill";account.textContent=displayName||user.email||"My account";toolbar.prepend(account);
   const logout=document.createElement("button");logout.className="s-btn s-btn-outline";logout.type="button";logout.textContent="Logout";toolbar.append(logout);
   logout.addEventListener("click",async()=>{await db.auth.signOut();location.replace("sadhana-login.html");});
  }
@@ -124,14 +124,14 @@ const setPayload=(type,p)=>{
 
  // Keep the devotee's display name and profile photo with their account.
  const PROFILE_KEY="ramanParikarSadhanaProfile";
- const profileInput=$("profile-name"),photoInput=$("profile-photo-upload");
+ const profileInput=$("profile-name"),photoInput=$("profile-photo-upload");\n if(profileInput&&displayName&&!profileInput.value){profileInput.value=displayName;}\n const greeting=$("profile-greeting");if(greeting&&displayName)greeting.textContent="Welcome, "+displayName+"! श्री राधारमण जी की जय 🙏";
  const saveProfile=async()=>{
   let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
   const {data:profiles}=await db.from("sadhana_entries").select("id").eq("user_id",user.id).eq("entry_type","profile").limit(1);
   if(profiles&&profiles.length)await db.from("sadhana_entries").update({payload:profile,updated_at:new Date().toISOString()}).eq("id",profiles[0].id).eq("user_id",user.id);
   else await db.from("sadhana_entries").insert({user_id:user.id,entry_type:"profile",payload:profile});
  };
- if(profileInput)profileInput.addEventListener("input",()=>setTimeout(saveProfile,120));
+ if(profileInput)profileInput.addEventListener("input",()=>{setTimeout(saveProfile,120);const n=profileInput.value.trim();if(n){db.auth.updateUser({data:{full_name:n}}).then(({error})=>{if(error)console.error("Name update failed",error.message);});if(greeting)greeting.textContent="Welcome, "+n+"! श्री राधारमण जी की जय 🙏";if(toolbar?.querySelector(".sadhana-account-pill"))toolbar.querySelector(".sadhana-account-pill").textContent=n;}});
  if(photoInput)photoInput.addEventListener("change",()=>setTimeout(saveProfile,700));
  const {data:profileRows}=await db.from("sadhana_entries").select("payload").eq("user_id",user.id).eq("entry_type","profile").limit(1);
  if(profileRows&&profileRows.length){
