@@ -21,10 +21,9 @@ document.getElementById("tab-signup").addEventListener("click",()=>setMode("sign
 form.addEventListener("submit",async e=>{e.preventDefault();const email=document.getElementById("auth-email").value.trim();const password=document.getElementById("auth-password").value;const name=(nameInput?.value||"").trim();const btn=document.getElementById("auth-submit");btn.disabled=true;msg.textContent=mode==="login"?"Signing in…":mode==="signup"?"Creating account…":"Updating password…";
 try{
  if(mode==="reset"){const {error}=await supabase.auth.updateUser({password});if(error)throw error;setMode("login");msg.textContent="Password updated. You can now log in.";return;}
- if(mode==="signup"){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://ramanparikar.com/sadhana-chart.html"}});if(error)throw error;if(data.session){location.href="sadhana-chart.html";return;}msg.textContent="Account created. Please check your email to confirm, then return here to log in.";return;}
+ if(mode==="signup"){const {data,error}=await supabase.auth.signUp({email,password,options:{data:{full_name:name},emailRedirectTo:"https://ramanparikar.com/sadhana-chart.html"}});if(error)throw error;if(data.session){location.replace("https://ramanparikar.com/sadhana-chart.html");return;}msg.textContent="Account created. Please check your email to confirm, then return here to log in.";return;}
  const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error)throw error;
- if(name){const {error:updateError}=await supabase.auth.updateUser({data:{full_name:name}});if(updateError)throw updateError;}
- location.href="sadhana-chart.html";
+ location.replace("https://ramanparikar.com/sadhana-chart.html");
 }catch(err){msg.textContent=err.message||"Unable to complete. Please try again.";}finally{btn.disabled=false;}});
 document.getElementById("forgot-password").addEventListener("click",async()=>{const email=document.getElementById("auth-email").value.trim();if(!email){msg.textContent="Enter your email first.";return;}msg.textContent="Sending password reset email…";const {error}=await supabase.auth.resetPasswordForEmail(email,{redirectTo:"https://ramanparikar.com/sadhana-login.html"});msg.textContent=error?error.message:"If an account exists for this email, a password reset link has been sent.";});
 // Keep login visible instead of auto-redirecting when an old session is present.
