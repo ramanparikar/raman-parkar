@@ -122,8 +122,15 @@
     const root=$("archive-folders"); if(!root) return;
     if(!state.archives.length){root.innerHTML='<p class="empty-list">Completed months will be saved here as month-wise Sadhana folders.</p>';return;}
     root.innerHTML=state.archives.slice().sort((a,b)=>b.month.localeCompare(a.month)).map(a=>{
-      const totals=sum(a.data.mala||[]), name=monthLabel(a.month)+" Sadhana";
-      return '<details class="archive-folder"><summary><span>📁 '+esc(name)+'</span><small>'+totals+' mala · '+(a.data.realizations||[]).length+' daily realizations</small></summary><div class="archive-folder-body"><p><strong>Realization of the Month</strong></p><p>'+esc(a.monthlyRealization||"No monthly realization added.")+'</p><div class="archive-meta">Archived on '+esc(a.archivedAt||"")+'</div><button type="button" class="s-btn s-btn-outline archive-print">Print this Sadhana folder</button></div></details>';
+      const d=a.data||{}, totals=sum(d.mala||[]), name=monthLabel(a.month)+" Sadhana";
+      const section=(title,items,format)=>'<section class="archive-section"><h4>'+title+'</h4>'+(items&&items.length?'<ul>'+items.map(format).join("")+'</ul>':'<p class="archive-empty">No entries recorded.</p>')+'</section>';
+      const mala=(d.mala||[]).map(x=>'<li>'+esc(x.date)+' — '+esc(x.count)+' mala</li>').join("");
+      const katha=section("Katha Shravan",d.katha,x=>'<li><strong>'+esc(x.title)+'</strong> · '+esc(x.date)+(x.speaker?' · '+esc(x.speaker):'')+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'</li>');
+      const learning=section("Shlokas & Stutis",d.learning,x=>'<li><strong>'+esc(x.title)+'</strong> · '+esc(x.type)+' · '+esc(x.status)+' · '+esc(x.date)+'</li>');
+      const diary=section("Personal Diary",d.diary,x=>'<li><strong>'+esc(x.title)+'</strong> · '+esc(x.date)+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'</li>');
+      const activities=section("Other Spiritual Activities",d.activities,x=>'<li><strong>'+esc(x.title)+'</strong> · '+esc(x.date)+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'</li>');
+      const realizations=section("Realizations of the Day",d.realizations,x=>'<li><strong>'+esc(x.date)+'</strong><p>'+esc(x.notes)+'</p></li>');
+      return '<details class="archive-folder"><summary><span>📁 '+esc(name)+'</span><small>'+totals+' mala · '+(d.katha||[]).length+' katha · '+(d.realizations||[]).length+' daily realizations</small></summary><div class="archive-folder-body"><section class="archive-section"><h4>Realization of the Month</h4><p>'+esc(a.monthlyRealization||"No monthly realization added.")+'</p></section>'+section("Daily Mala",d.mala,x=>'<li>'+esc(x.date)+' — '+esc(x.count)+' mala</li>')+katha+learning+diary+activities+realizations+'<div class="archive-meta">Archived on '+esc(a.archivedAt||"")+'</div><button type="button" class="s-btn s-btn-outline archive-print">Print this Sadhana folder</button></div></details>';
     }).join("");
     root.querySelectorAll(".archive-print").forEach(btn=>btn.addEventListener("click",()=>window.print()));
   };
