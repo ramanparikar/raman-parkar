@@ -56,3 +56,41 @@
 .archive-meta{font-size:.78rem;color:#9a8164;margin:12px 0}
 .archive-print{margin-top:5px}
 @media print{.archive-folder{break-inside:avoid}.archive-folder:not([open])>.archive-folder-body{display:block!important}.archive-create{display:none!important}}
+
+/* Full-page devotional background: Sadhana Chart */
+.sadhana-page{
+  background-color:#342126;
+  background-image:linear-gradient(180deg,rgba(29,18,22,.48),rgba(38,20,24,.56) 32%,rgba(40,24,27,.62)),url('sadhana-background-uhd.webp');
+  background-size:cover;
+  background-position:center top;
+  background-attachment:fixed;
+  background-repeat:no-repeat;
+}
+.sadhana-hero{
+  background-image:linear-gradient(180deg,rgba(35,19,23,.35),rgba(45,24,29,.58)),url('sadhana-background-uhd.webp');
+  background-position:center 22%;
+  background-size:cover;
+}
+.sadhana-section{
+  background:linear-gradient(180deg,rgba(45,26,29,.30),rgba(40,24,28,.44));
+}
+.sadhana-page .sadhana-toolbar h2{color:#fff8ec;text-shadow:0 2px 15px rgba(20,10,12,.42)}
+.sadhana-page .soft-title{color:#f0d39a}
+.sadhana-page .eyebrow{color:#f2d9a8}
+.sadhana-page .preview-label{color:#fff0d8;text-shadow:0 1px 8px rgba(20,10,12,.65)}
+.sadhana-page .s-card,
+.sadhana-page .stat-card{
+  background:rgba(255,250,241,.94);
+  backdrop-filter:blur(9px);
+  -webkit-backdrop-filter:blur(9px);
+}
+.sadhana-page .welcome-card,
+.sadhana-page .month-end-card{
+  border:1px solid rgba(235,205,151,.38);
+}
+@media(max-width:700px){
+  .sadhana-page{background-attachment:scroll;background-position:center top}
+}
+@media(prefers-reduced-motion:reduce){
+  .sadhana-page *{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
