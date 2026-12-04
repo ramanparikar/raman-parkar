@@ -80,7 +80,7 @@
   document.querySelectorAll("[data-step]").forEach(btn => btn.addEventListener("click", () => {
     $("mala-count").value = Math.max(0, Number($("mala-count").value || 0) + Number(btn.dataset.step));
   }));
-  document.querySelectorAll("[data-count]").forEach(btn => btn.addEventListener("click", () => $("mala-count").value = btn.dataset.count);
+  document.querySelectorAll("[data-count]").forEach(btn => btn.addEventListener("click", () => { $("mala-count").value = btn.dataset.count; }));
   $("mala-form").addEventListener("submit", event => {
     event.preventDefault();
     const entry = { date:$("mala-date").value, count:Math.max(0,Number($("mala-count").value||0)) };
