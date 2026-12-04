@@ -55,7 +55,7 @@ const setPayload=(type,p)=>{
    if(insertError){if(feedbackId&&$(feedbackId))$(feedbackId).textContent="Cloud save failed: "+insertError.message;return;}
    const root=$(listByType[type]);const card=root?.querySelector(".saved-item");
    if(card){card.dataset.cloudId=inserted.id;card.dataset.cloudType=type;}
-  });
+  },true);
  });
  // Delete cloud record when the user removes its entry card.
  document.addEventListener("click",async event=>{
@@ -80,5 +80,44 @@ const setPayload=(type,p)=>{
    if(card){card.dataset.cloudId=row.id;card.dataset.cloudType=row.entry_type;}
   }
  }finally{window.__sadhanaRestoring=false;}
+
+ // Cloud-backed monthly archive folders.
+ document.addEventListener("click",async event=>{
+  const archiveBtn=event.target.closest("#archive-month");
+  if(archiveBtn){
+   setTimeout(async()=>{
+    let folders=[];try{folders=JSON.parse(localStorage.getItem("ramanParikarSadhanaArchives")||"[]");}catch(_){}
+    const month=$("report-month")?.value;
+    const folder=folders.find(x=>x.month===month);if(!folder)return;
+    const {data:oldRows}=await db.from("sadhana_entries").select("id,payload").eq("user_id",user.id).eq("entry_type","archive");
+    const old=(oldRows||[]).filter(x=>x.payload?.month===month).map(x=>x.id);
+    if(old.length)await db.from("sadhana_entries").delete().eq("user_id",user.id).in("id",old);
+    const {error:archiveError}=await db.from("sadhana_entries").insert({user_id:user.id,entry_type:"archive",entry_date:month+"-01",payload:folder});
+    if(archiveError&&notice)notice.querySelector("p").textContent="Archive cloud save failed: "+archiveError.message;
+   },180);
+  }
+  const deleteFolder=event.target.closest(".archive-delete");
+  if(deleteFolder){
+   const month=deleteFolder.dataset.month;
+   if(!window.confirm("Delete the "+month+" Sadhana folder from your account? This cannot be undone.")){event.preventDefault();event.stopImmediatePropagation();return;}
+   event.preventDefault();event.stopImmediatePropagation();
+   const {data:rows}=await db.from("sadhana_entries").select("id,payload").eq("user_id",user.id).eq("entry_type","archive");
+   const ids=(rows||[]).filter(x=>x.payload?.month===month).map(x=>x.id);
+   if(ids.length)await db.from("sadhana_entries").delete().eq("user_id",user.id).in("id",ids);
+   let folders=[];try{folders=JSON.parse(localStorage.getItem("ramanParikarSadhanaArchives")||"[]");}catch(_){}
+   localStorage.setItem("ramanParikarSadhanaArchives",JSON.stringify(folders.filter(x=>x.month!==month)));
+   location.reload();
+  }
+ },true);
+ const {data:archiveRows,error:archiveLoadError}=await db.from("sadhana_entries").select("id,payload").eq("user_id",user.id).eq("entry_type","archive");
+ if(!archiveLoadError){
+  const cloudFolders=(archiveRows||[]).map(x=>x.payload).filter(x=>x&&x.month);
+  let existing=[];try{existing=JSON.parse(localStorage.getItem("ramanParikarSadhanaArchives")||"[]");}catch(_){}
+  const sorted=x=>x.slice().sort((a,b)=>a.month.localeCompare(b.month));
+  if(JSON.stringify(sorted(cloudFolders))!==JSON.stringify(sorted(existing||[]))){
+   localStorage.setItem("ramanParikarSadhanaArchives",JSON.stringify(cloudFolders));location.reload();
+  }
+ }
+
 })();
 })();
