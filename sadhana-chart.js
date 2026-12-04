@@ -17,6 +17,36 @@
   try { savedArchives = JSON.parse(localStorage.getItem(ARCHIVE_KEY) || "[]"); if (!Array.isArray(savedArchives)) savedArchives = []; } catch (_) { savedArchives = []; }
   const state = { mala: [], katha: [], learning: [], diary: [], activities: [], realizations: [], archives: savedArchives };
   let preview = false;
+  // Local preview profile only. Real private accounts need authentication + database.
+  const PROFILE_KEY = "ramanParikarSadhanaProfile";
+  const profilePhoto = $("profile-photo"), profileName = $("profile-name"), greeting = $("profile-greeting");
+  const renderGreeting = name => {
+    const clean = (name || "").trim();
+    greeting.textContent = clean ? "श्री राधारमण जी की जय! हरे कृष्णा, " + clean + " जी 🙏" : "श्री राधारमण जी की जय! हरे कृष्णा 🙏";
+  };
+  try {
+    const profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || "{}");
+    if(profile.name) profileName.value = profile.name;
+    if(profile.photo) profilePhoto.src = profile.photo;
+  } catch(_) {}
+  renderGreeting(profileName.value);
+  profileName.addEventListener("input", () => {
+    renderGreeting(profileName.value);
+    try { const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}"); p.name=profileName.value; localStorage.setItem(PROFILE_KEY,JSON.stringify(p)); } catch(_) {}
+  });
+  $("profile-photo-upload").addEventListener("change", event => {
+    const file=event.target.files && event.target.files[0];
+    if(!file) return;
+    if(!file.type.startsWith("image/")) { alert("Please choose an image file."); return; }
+    if(file.size>4*1024*1024) { alert("Please choose a photo under 4 MB for this preview."); return; }
+    const reader=new FileReader();
+    reader.onload=()=>{
+      profilePhoto.src=reader.result;
+      try { const p=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}"); p.photo=reader.result; localStorage.setItem(PROFILE_KEY,JSON.stringify(p)); } catch(_) { alert("Photo previewed, but browser storage is full. It may not stay after refresh."); }
+    };
+    reader.readAsDataURL(file);
+  });
+
   const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[ch]));
   const sum = list => list.reduce((n, item) => n + Number(item.count || 0), 0);
   const currentMonth = () => $("report-month").value || todayText.slice(0,7);
