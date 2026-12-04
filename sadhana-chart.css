@@ -33,3 +33,26 @@
 @media(max-width:900px){.stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sadhana-toolbar{align-items:flex-start;flex-direction:column}.activity-form{grid-template-columns:repeat(2,minmax(0,1fr))}.activity-form button{grid-column:1/-1}.welcome-card{padding:25px}.welcome-art{flex-basis:120px}.lotus-orbit{width:115px;height:115px}}
 @media(max-width:650px){.sadhana-hero{min-height:350px}.sadhana-hero-inner{padding:48px 0}.sadhana-hero-lead{font-size:1rem}.hero-chips{gap:7px}.hero-chips span{font-size:.78rem;padding:7px 10px}.sadhana-section{padding-top:25px}.setup-notice{padding:15px;gap:10px}.toolbar-actions{width:100%}.toolbar-actions .s-btn{flex:1}.two-col{grid-template-columns:1fr}.s-card{padding:20px;border-radius:18px}.stat-grid{gap:10px}.stat-card{padding:16px}.stat-card strong{font-size:1.7rem}.welcome-card{padding:22px;align-items:flex-start}.welcome-art{flex-basis:72px}.lotus-orbit{width:72px;height:72px}.lotus-orbit span{font-size:2.2rem}.lotus-orbit i{top:4px;right:8px}.lotus-orbit b{bottom:3px;left:8px;font-size:.75rem}.form-two{grid-template-columns:1fr}.diary-list,.activities-card .saved-list{grid-template-columns:1fr}.activity-form{grid-template-columns:1fr}.activity-form button{grid-column:auto}.goal-row{grid-template-columns:1fr 75px 42px}.month-end-card{padding:32px 20px}.month-end-card:before,.month-end-card:after{font-size:3rem}.preview-label{text-align:left}}
 @media print{.topbar,.site-header,.sadhana-hero,.setup-notice,.sadhana-toolbar,.preview-label,.entry-form,.toolbar-actions,.nav-toggle,.site-footer{display:none!important}.sadhana-page,.sadhana-section{background:#fff!important}.sadhana-section{padding:0}.sadhana-dashboard{display:block!important}.sadhana-dashboard:before{content:"Raman Parikar • Personal Sadhana Report";display:block;text-align:center;color:#663a30;font-size:18pt;margin:0 0 15px}.welcome-card,.month-end-card{-webkit-print-color-adjust:exact;print-color-adjust:exact}.s-card,.stat-card{break-inside:avoid;box-shadow:none}.sadhana-grid{gap:10px}.month-end-card{margin-top:12px}button{display:none!important}}
+
+.archive-create{display:grid;gap:10px;padding:18px;background:#fcf5e9;border:1px solid #eee0cc;border-radius:16px;margin-bottom:18px}
+.archive-create label{color:#6f5140;font-weight:700;font-size:.9rem}
+.archive-create textarea{width:100%;border:1px solid #e5d5c1;border-radius:11px;background:#fffdf8;padding:12px;color:#49382e;resize:vertical}
+.archive-create button{justify-self:start}
+.archive-folders{display:grid;gap:12px}
+.archive-folder{border:1px solid #e5d5c1;border-radius:15px;background:#fffaf1;overflow:hidden}
+.archive-folder summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 18px;color:#613431;font-weight:700}
+.archive-folder summary::-webkit-details-marker{display:none}
+.archive-folder summary:after{content:"＋";color:#a37d45;font-size:1.2rem}
+.archive-folder[open] summary:after{content:"−"}
+.archive-folder summary small{font-weight:400;color:#9a8164;text-align:right}
+.archive-folder-body{padding:0 18px 18px;border-top:1px solid #eee0cc}
+.archive-section{padding:12px 0;border-bottom:1px solid #f0e5d6}
+.archive-section h4{margin:0 0 7px;color:#7a5138;font-size:1rem}
+.archive-section p{white-space:pre-line;color:#78685a;margin:5px 0}
+.archive-section ul{padding-left:20px;margin:0;color:#78685a}
+.archive-section li{margin:7px 0}
+.archive-section li p{margin:4px 0}
+.archive-empty{font-size:.86rem;color:#a08e7b!important}
+.archive-meta{font-size:.78rem;color:#9a8164;margin:12px 0}
+.archive-print{margin-top:5px}
+@media print{.archive-folder{break-inside:avoid}.archive-folder:not([open])>.archive-folder-body{display:block!important}.archive-create{display:none!important}}
