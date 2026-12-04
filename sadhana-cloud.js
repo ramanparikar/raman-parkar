@@ -135,6 +135,8 @@ const setPayload=(type,p)=>{
  const {data:profileRows}=await db.from("sadhana_entries").select("id,payload").eq("user_id",user.id).eq("entry_type","profile").limit(1);
  const profileRow=profileRows&&profileRows[0];
  if(profileRow&&profileRow.payload)profile=profileRow.payload;
+ // Auth metadata is the account's authoritative display name; stale profile data must not override it.
+ if(displayName)profile.name=displayName;
  if(!profile.name)profile.name=displayName;
  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(_){}
  if(profileInput)profileInput.value=profile.name||displayName||"";
