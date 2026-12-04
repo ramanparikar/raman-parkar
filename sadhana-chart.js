@@ -135,27 +135,27 @@
   $("katha-form").addEventListener("submit", event => {
     event.preventDefault();
     const x={date:$("katha-date").value,title:$("katha-topic").value,speaker:$("katha-speaker").value,notes:$("katha-notes").value};
-    state.katha.push(x); addCard("katha-list",x.title,x.date,x.notes,x.speaker); event.target.reset(); $("katha-date").value=todayText; renderStats();
+    state.katha.push(x); addCard("katha-list",x.title,x.date,x.notes,x.speaker,()=>{const i=state.katha.indexOf(x);if(i!==-1)state.katha.splice(i,1);renderStats();}); event.target.reset(); $("katha-date").value=todayText; renderStats();
   });
   $("learning-form").addEventListener("submit", event => {
     event.preventDefault();
     const x={date:$("learn-date").value,title:$("learn-title").value,type:$("learn-type").value,status:$("learn-status").value};
-    state.learning.push(x); addCard("learning-list",x.title,x.date,"",x.type+" · "+x.status); event.target.reset(); $("learn-date").value=todayText; renderStats();
+    state.learning.push(x); addCard("learning-list",x.title,x.date,"",x.type+" · "+x.status,()=>{const i=state.learning.indexOf(x);if(i!==-1)state.learning.splice(i,1);renderStats();}); event.target.reset(); $("learn-date").value=todayText; renderStats();
   });
   $("diary-form").addEventListener("submit", event => {
     event.preventDefault();
     const x={date:$("diary-date").value,title:$("diary-title").value,notes:$("diary-points").value};
-    state.diary.push(x); addCard("diary-list",x.title,x.date,x.notes); event.target.reset(); $("diary-date").value=todayText;
+    state.diary.push(x); addCard("diary-list",x.title,x.date,x.notes,"",()=>{const i=state.diary.indexOf(x);if(i!==-1)state.diary.splice(i,1);}); event.target.reset(); $("diary-date").value=todayText;
   });
   $("activity-form").addEventListener("submit", event => {
     event.preventDefault();
     const x={date:$("activity-date").value,title:$("activity-name").value,notes:$("activity-note").value};
-    state.activities.push(x); addCard("activity-list",x.title,x.date,x.notes); event.target.reset(); $("activity-date").value=todayText;
+    state.activities.push(x); addCard("activity-list",x.title,x.date,x.notes,"",()=>{const i=state.activities.indexOf(x);if(i!==-1)state.activities.splice(i,1);}); event.target.reset(); $("activity-date").value=todayText;
   });
   $("realization-form").addEventListener("submit", event => {
     event.preventDefault();
     const x={date:$("realization-date").value,notes:$("daily-realization").value};
-    state.realizations.push(x); addCard("realization-list","Realization of the Day",x.date,x.notes);
+    state.realizations.push(x); addCard("realization-list","Realization of the Day",x.date,x.notes,"",()=>{const i=state.realizations.indexOf(x);if(i!==-1)state.realizations.splice(i,1);});
     event.target.reset(); $("realization-date").value=todayText;
     feedback("realization-feedback","Daily realization saved in this browser preview.");
   });
@@ -171,9 +171,16 @@
       const diary=section("Personal Diary",d.diary,x=>'<li><strong>'+esc(x.title)+'</strong> · '+esc(x.date)+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'</li>');
       const activities=section("Other Spiritual Activities",d.activities,x=>'<li><strong>'+esc(x.title)+'</strong> · '+esc(x.date)+(x.notes?'<p>'+esc(x.notes)+'</p>':'')+'</li>');
       const realizations=section("Realizations of the Day",d.realizations,x=>'<li><strong>'+esc(x.date)+'</strong><p>'+esc(x.notes)+'</p></li>');
-      return '<details class="archive-folder"><summary><span>📁 '+esc(name)+'</span><small>'+totals+' mala · '+(d.katha||[]).length+' katha · '+(d.realizations||[]).length+' daily realizations</small></summary><div class="archive-folder-body"><section class="archive-section"><h4>Realization of the Month</h4><p>'+esc(a.monthlyRealization||"No monthly realization added.")+'</p></section>'+section("Daily Mala",d.mala,x=>'<li>'+esc(x.date)+' — '+esc(x.count)+' mala</li>')+katha+learning+diary+activities+realizations+'<div class="archive-meta">Archived on '+esc(a.archivedAt||"")+'</div><button type="button" class="s-btn s-btn-outline archive-print">Print this Sadhana folder</button></div></details>';
+      return '<details class="archive-folder"><summary><span>📁 '+esc(name)+'</span><small>'+totals+' mala · '+(d.katha||[]).length+' katha · '+(d.realizations||[]).length+' daily realizations</small></summary><div class="archive-folder-body"><section class="archive-section"><h4>Realization of the Month</h4><p>'+esc(a.monthlyRealization||"No monthly realization added.")+'</p></section>'+section("Daily Mala",d.mala,x=>'<li>'+esc(x.date)+' — '+esc(x.count)+' mala</li>')+katha+learning+diary+activities+realizations+'<div class="archive-meta">Archived on '+esc(a.archivedAt||"")+'</div><div class="archive-actions"><button type="button" class="s-btn s-btn-outline archive-print">Print this Sadhana folder</button><button type="button" class="s-btn s-btn-danger archive-delete" data-month="'+esc(a.month)+'">Delete folder</button></div></div></details>';
     }).join("");
     root.querySelectorAll(".archive-print").forEach(btn=>btn.addEventListener("click",()=>window.print()));
+    root.querySelectorAll(".archive-delete").forEach(btn=>btn.addEventListener("click",()=>{
+      const month=btn.dataset.month;
+      if(!window.confirm("Delete the "+monthLabel(month)+" Sadhana folder? This cannot be undone.")) return;
+      state.archives=state.archives.filter(a=>a.month!==month);
+      try{localStorage.setItem(ARCHIVE_KEY,JSON.stringify(state.archives));}catch(_){}
+      renderArchives();
+    }));
   };
   $("archive-month").addEventListener("click",()=>{
     const month=currentMonth(), exists=state.archives.some(a=>a.month===month);
