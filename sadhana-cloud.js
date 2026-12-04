@@ -126,25 +126,44 @@ const setPayload=(type,p)=>{
  }
 
 
- // Keep the devotee's display name and profile photo with their account.
- const PROFILE_KEY="ramanParikarSadhanaProfile";
- const profileInput=$("profile-name"),photoInput=$("profile-photo-upload");
- if(profileInput&&displayName&&!profileInput.value){profileInput.value=displayName;}
- const greeting=$("profile-greeting");if(greeting&&displayName)greeting.textContent="Welcome, "+displayName+"! श्री राधारमण जी की जय 🙏";
+ // Keep each account's profile separate; never reuse another browser user's name/photo.
+ const PROFILE_KEY="ramanParikarSadhanaProfile_"+user.id;
+ const profileInput=$("profile-name"),photoInput=$("profile-photo-upload"),profilePhoto=$("profile-photo");
+ const greeting=$("profile-greeting");
+ let profile={};
+ try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
+ const {data:profileRows}=await db.from("sadhana_entries").select("id,payload").eq("user_id",user.id).eq("entry_type","profile").limit(1);
+ const profileRow=profileRows&&profileRows[0];
+ if(profileRow&&profileRow.payload)profile=profileRow.payload;
+ if(!profile.name)profile.name=displayName;
+ try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(_){}
+ if(profileInput)profileInput.value=profile.name||displayName||"";
+ if(profilePhoto&&profile.photo)profilePhoto.src=profile.photo;
+ const renderProfileGreeting=name=>{if(greeting)greeting.textContent=name?"Welcome, "+name+"! श्री राधारमण जी की जय 🙏":"श्री राधारमण जी की जय! हरे कृष्णा 🙏";};
+ renderProfileGreeting(profileInput?.value||displayName);
+ if(profileInput)profileInput.addEventListener("input",async()=>{
+  const n=profileInput.value.trim();
+  profile.name=n;
+  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(_){}
+  renderProfileGreeting(n);
+  const pill=toolbar?.querySelector(".sadhana-account-pill");if(pill)pill.textContent=n||user.email;
+  const {error:updateError}=await db.auth.updateUser({data:{full_name:n}});
+  if(updateError)console.error("Name update failed",updateError.message);
+  await saveProfile();
+ });
  const saveProfile=async()=>{
-  let profile={};try{profile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
-  const {data:profiles}=await db.from("sadhana_entries").select("id").eq("user_id",user.id).eq("entry_type","profile").limit(1);
+  const {data:profiles,error:profileError}=await db.from("sadhana_entries").select("id").eq("user_id",user.id).eq("entry_type","profile").limit(1);
+  if(profileError){console.error("Profile load failed",profileError.message);return;}
   if(profiles&&profiles.length)await db.from("sadhana_entries").update({payload:profile,updated_at:new Date().toISOString()}).eq("id",profiles[0].id).eq("user_id",user.id);
   else await db.from("sadhana_entries").insert({user_id:user.id,entry_type:"profile",payload:profile});
  };
- if(profileInput)profileInput.addEventListener("input",()=>{setTimeout(saveProfile,120);const n=profileInput.value.trim();if(n){db.auth.updateUser({data:{full_name:n}}).then(({error})=>{if(error)console.error("Name update failed",error.message);});if(greeting)greeting.textContent="Welcome, "+n+"! श्री राधारमण जी की जय 🙏";if(toolbar?.querySelector(".sadhana-account-pill"))toolbar.querySelector(".sadhana-account-pill").textContent=n;}});
- if(photoInput)photoInput.addEventListener("change",()=>setTimeout(saveProfile,700));
- const {data:profileRows}=await db.from("sadhana_entries").select("payload").eq("user_id",user.id).eq("entry_type","profile").limit(1);
- if(profileRows&&profileRows.length){
-  let localProfile={};try{localProfile=JSON.parse(localStorage.getItem(PROFILE_KEY)||"{}");}catch(_){}
-  const remoteProfile=profileRows[0].payload||{};
-  if(JSON.stringify(localProfile)!==JSON.stringify(remoteProfile)){localStorage.setItem(PROFILE_KEY,JSON.stringify(remoteProfile));location.reload();}
- }
+ if(photoInput)photoInput.addEventListener("change",()=>{
+  const file=photoInput.files&&photoInput.files[0];if(!file)return;
+  if(!file.type.startsWith("image/")||file.size>4*1024*1024){alert("Please choose an image under 4 MB.");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{profile.photo=reader.result;if(profilePhoto)profilePhoto.src=reader.result;try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(_){}saveProfile();};
+  reader.readAsDataURL(file);
+ });
+ if(!profileRow&&(profile.name||profile.photo))await saveProfile();
 
-})();
 })();
