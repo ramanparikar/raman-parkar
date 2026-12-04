@@ -138,6 +138,7 @@ const setPayload=(type,p)=>{
  // Auth metadata is the account's authoritative display name; stale profile data must not override it.
  if(displayName)profile.name=displayName;
  if(!profile.name)profile.name=displayName;
+ const accountPill=toolbar?.querySelector(".sadhana-account-pill");if(accountPill)accountPill.textContent=profile.name||displayName||user.email;
  try{localStorage.setItem(PROFILE_KEY,JSON.stringify(profile));}catch(_){}
  if(profileInput)profileInput.value=profile.name||displayName||"";
  if(profilePhoto&&profile.photo)profilePhoto.src=profile.photo;
