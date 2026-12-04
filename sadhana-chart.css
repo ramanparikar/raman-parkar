@@ -163,3 +163,4 @@ body.sadhana-page .setup-notice{background:rgba(255,248,232,.96)}
 .mala-entry-list .saved-item .item-remove{grid-row:1 / span 2}
 .mala-entry-list .saved-item strong{font-size:.92rem}
 .mala-entry-list .saved-item small{grid-column:2}
+\n/* Account controls in the Sadhana toolbar */\n.sadhana-account-pill{display:inline-flex;align-items:center;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:10px 13px;border:1px solid rgba(235,207,152,.5);border-radius:999px;background:rgba(255,250,240,.94);color:#674638;font-size:.82rem;font-weight:700}\n@media(max-width:650px){.sadhana-account-pill{max-width:100%;width:100%;justify-content:center}.toolbar-actions{align-items:stretch}}\n
