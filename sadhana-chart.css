@@ -157,3 +157,9 @@ body.sadhana-page .setup-notice{background:rgba(255,248,232,.96)}
   body.sadhana-page::before,body.sadhana-page::after{display:none!important}
   body.sadhana-page{background:#fff!important}
 }
+
+.mala-entry-list{margin-top:14px;max-height:260px;overflow:auto}
+.mala-entry-list .saved-item{display:grid;grid-template-columns:30px 1fr;column-gap:9px;align-items:center}
+.mala-entry-list .saved-item .item-remove{grid-row:1 / span 2}
+.mala-entry-list .saved-item strong{font-size:.92rem}
+.mala-entry-list .saved-item small{grid-column:2}
